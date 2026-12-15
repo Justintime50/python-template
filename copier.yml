@@ -1,0 +1,36 @@
+_subdirectory: template
+_templates_suffix: ""
+_envops:
+  variable_start_string: "[["
+  variable_end_string: "]]"
+
+project_name:
+  type: str
+  help: The Python package name (snake_case)
+  validator: "{% if not (project_name | regex_search('^[a-z][a-z0-9_]*$')) %}Use lowercase snake_case{% endif %}"
+
+project_slug:
+  type: str
+  help: The project name used in URLs and on PyPI (hyphenated)
+  default: "[[ project_name | replace('_', '-') ]]"
+
+github_username:
+  type: str
+  help: The GitHub owner of the project
+  default: Justintime50
+
+project_description:
+  type: str
+  help: A one-liner description of the project
+  default: Your project description here
+
+python_min:
+  type: str
+  help: The minimum supported Python version
+  choices: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
+  default: '3.10'
+
+publish_to_pypi:
+  type: bool
+  help: Include the PyPI Trusted Publishing workflow (a library rather than an application)
+  default: true

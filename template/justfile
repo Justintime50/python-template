@@ -1,6 +1,6 @@
 VIRTUAL_ENV := ".venv"
 VIRTUAL_BIN := VIRTUAL_ENV / "bin"
-PROJECT_NAME := "project_name"
+PROJECT_NAME := "[[project_name]]"
 TEST_DIR := "test"
 
 # Scans the project for security vulnerabilities

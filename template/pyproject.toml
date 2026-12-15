@@ -3,15 +3,15 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "PROJECT_NAME_URL"
-description = "Your project description here"
+name = "[[project_slug]]"
+description = "[[project_description]]"
 dynamic = ["version"]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=[[python_min]]"
 license = { text = "MIT" }
-authors = [{ name = "USERNAME" }]
-urls = { Homepage = "http://github.com/USERNAME/PROJECT_NAME_URL" }
-scripts = { PROJECT_NAME_URL = "project_name.my_module:main" }
+authors = [{ name = "[[github_username]]" }]
+urls = { Homepage = "http://github.com/[[github_username]]/[[project_slug]]" }
+scripts = { [[project_slug]] = "[[project_name]].my_module:main" }
 dependencies = [
     # Add your list of production dependencies here, eg:
     # "requests == 2.*",
@@ -19,23 +19,26 @@ dependencies = [
 optional-dependencies = { dev = [
     "bandit == 1.9.*",
     "build == 1.3.*",
-    "mypy == 1.18.*",
+    "mypy == 2.4.*",
     "pytest == 9.*",
     "pytest-cov == 7.*",
     "ruff == 0.14.*",
 ] }
 
 [tool.setuptools.dynamic]
-version = { attr = "project_name._version.__version__" }
+version = { attr = "[[project_name]]._version.__version__" }
 
 [tool.setuptools.packages.find]
 exclude = ["examples", "test"]
 
 [tool.setuptools.package-data]
-project_name = ["py.typed"]
+[[project_name]] = ["py.typed"]
 
 [tool.ruff]
 line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["I", "E501"]
 
 [tool.mypy]
 disable_error_code = "import-untyped"

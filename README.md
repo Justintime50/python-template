@@ -8,18 +8,15 @@ Python projects take a long time to setup with all the various files, the virtua
 
 ## Install
 
-Click the [Use this template](https://github.com/Justintime50/python-template/generate) button at the top of this project's GitHub page to get started.
+Install [Copier](https://copier.readthedocs.io), then generate a project from this template:
+
+```bash
+uvx copier copy gh:Justintime50/python-template path/to/new-project
+```
+
+Copier asks a few questions (project name, GitHub username, description, minimum Python version and whether to publish to PyPI) and records the answers in `.copier-answers.yml` so the project can be updated later.
 
 ## Usage
-
-### Easy text replacements
-
-1. Replace all instances of `project_name` with the name of your project
-    * These are the Python snake_case references (eg: `project_name`)
-1. Replace all instances of `PROJECT_NAME_URL` with the name of your project
-    * These are the references to your project that will appear in URLs and are typically hyphenated (eg: `project-name`)
-1. Replace all instances of `USERNAME` with the name of the author or owner of the project
-    * These are references typically found in the URL of your project as it appears on GitHub
 
 ### File configuration
 
@@ -29,11 +26,30 @@ Click the [Use this template](https://github.com/Justintime50/python-template/ge
 1. Configure the `.github/workflows/build.yml` file
 1. Update the `CHANGELOG.md` with your own info
 1. Rename other files/folders as needed and configure their content
-1. Delete this `README` and rename `README_project.md` to `README.md`
 
 ### GitHub configuration
 
-1. Configure a PyPI Trusted Publisher for your project pointing to `.github/workflows/pypi.yml` (no environment required) so automated releases publish from GitHub Actions via OIDC, and uncomment `.github/workflows/pypi.yml`
+1. Configure a PyPI Trusted Publisher for your project pointing to `.github/workflows/pypi.yml` (no environment required) so automated releases publish from GitHub Actions via OIDC
+
+### Update a project
+
+Pull the latest template changes into a project generated from it:
+
+```bash
+uvx copier update
+```
+
+### Sync the fleet
+
+Open one draft PR per repo to sync it with the latest template (a dry run that prints the diffs unless `--apply` is passed). Repos must already have a `.copier-answers.yml`:
+
+```bash
+# All active Python repos
+python3 scripts/sync_fleet.py
+
+# Specific repos, opening the PRs
+python3 scripts/sync_fleet.py woodchips pretty-tables --apply
+```
 
 ## Attribution
 
